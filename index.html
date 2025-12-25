@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Market Vision Academy - Forex Trading Education - Unlock Your Trading Potential with Expert Guidance">
+  <meta name="keywords" content="forex, trading, academy, education, trading courses, Market Vision">
+  <title>Market Vision Academy - Forex Trading Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Market Vision Academy Logo" class="logo-icon">
+        <div class="logo-text">
+          <span class="logo-main">MARKET VISION</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#mentorship" class="nav-link">Mentorship</a></li>
+        <li><a href="#blog" class="nav-link">Blog</a></li>
+        <li id="authSection">
+          <a href="login.html" class="btn-login" id="loginBtn">Login / Signup</a>
+          <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="profile-info">
+              <div class="avatar-circle">
+                <i class="fas fa-user"></i>
+              </div>
+              <span class="user-name" id="userNameDisplay">User</span>
+            </div>
+            <button onclick="Auth.logout()" class="btn-logout" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 class="hero-title">Unlock Your Trading Potential</h1>
+      <p class="hero-subtitle">Master the Markets with Expert Guidance</p>
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3 class="feature-title">Courses</h3>
+          <p class="feature-description">
+            Comprehensive educational courses covering all aspects of forex trading from basics to advanced strategies
+            with expert guides
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="feature-title">Mentorship</h3>
+          <p class="feature-description">
+            Join our exclusive community and receive personalized guidance from professional traders with continuous
+            support to develop your skills
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="feature-title">Insights</h3>
+          <p class="feature-description">
+            Get daily and weekly market analysis, expert predictions, and accurate trading signals to achieve the best
+            results
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="courses" id="courses">
+    <div class="container">
+      <h2 class="section-title">Featured Courses</h2>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-badge">🔥</div>
+          <div class="course-banner">
+            <img src="pro_course_banner_final.jpg" alt="Professional Trading Mastery">
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">Professional Trading Mastery</h3>
+            <p class="course-subtitle" style="color: var(--color-gold); font-weight: 600;">Classical • SMC • ICT</p>
+
+            <div class="course-objective">
+              <h4>🎯 الهدف</h4>
+              <p>احتراف التداول من الصفر وحتى المدرسة المؤسسية (SMC & ICT)</p>
+            </div>
+
+            <div class="course-info">
+              <div class="course-price-container">
+                <p class="course-price">💰 السعر:</p>
+                <div class="price-group">
+                  <span class="price-current">$120</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="course_details.html" class="btn-secondary">View Details & Buy</a>
+          </div>
+        </div>
+        <!-- Course 2: Market Foundations Program -->
+        <div class="course-card course-premium">
+          <div class="course-badge">🎓</div>
+          <div class="course-banner">
+            <img src="market_foundations_banner.jpg" alt="Market Foundations Program">
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">Market Foundations Program</h3>
+            <p class="course-subtitle" style="color: var(--color-gold); font-weight: 600;">Basic To Advanced</p>
+
+            <div class="course-objective">
+              <h4>🎯 الهدف</h4>
+              <p>تأسيس الطالب من الصفر + إتقانه للتحليل الفني الكلاسيكي</p>
+            </div>
+
+            <div class="course-info">
+              <div class="course-price-container">
+                <p class="course-price">💰 السعر:</p>
+                <div class="price-group">
+                  <span class="price-original">$130</span>
+                  <span class="price-current">$80</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="foundations_details.html" class="btn-secondary">View Details & Buy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#courses">Courses</a>
+        <a href="#mentorship">Mentorship</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email Address:</p>
+        <a href="mailto:info@marketvision.com">info@marketvision.com</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Website:</p>
+        <a href="http://www.marketvision.com">www.marketvision.com</a>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4" style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+      <p style="color: var(--color-text-gray);">© 2024 Market Vision Academy. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.checkAuth();
+      const loginBtn = document.getElementById('loginBtn');
+      const userProfile = document.getElementById('userProfile');
+      const userNameDisplay = document.getElementById('userNameDisplay');
+
+      if (user) {
+        loginBtn.style.display = 'none';
+        userProfile.style.display = 'flex';
+        userNameDisplay.textContent = user.fullName;
+
+        // Admin Link
+        if (user.isAdmin || user.role === 'admin') {
+          const ul = document.getElementById('navMenu');
+          const authSection = document.getElementById('authSection');
+          const adminLi = document.createElement('li');
+          adminLi.innerHTML = '<a href="admin.html" class="nav-link" style="color:var(--color-gold);">Admin Panel</a>';
+          ul.insertBefore(adminLi, authSection);
+        }
+
+        // Check Enrollments & Update Buttons
+        // We need to fetch fresh data or trust session. 
+        // For smoother UX, let's assume session has 'enrolled_courses' string OR user is admin
+        let enrolled = [];
+        if (user.isAdmin || user.role === 'admin') {
+          enrolled = ['course1', 'course2']; // Admin owns all
+        } else if (user.enrolled_courses) {
+          enrolled = user.enrolled_courses.split(',');
+        }
+
+        // Helper to update card button
+        const updateCardButton = (courseIndex, courseId) => {
+          if (enrolled.includes(courseId)) {
+            const cards = document.querySelectorAll('.course-card');
+            if (cards[courseIndex]) {
+              const btn = cards[courseIndex].querySelector('.btn-secondary');
+              if (btn) {
+                btn.textContent = "▶ Start Learning";
+                btn.href = `watch.html?course=${courseId}`;
+                btn.style.backgroundColor = "var(--color-gold)";
+                btn.style.color = "#000";
+              }
+            }
+          }
+        };
+
+        updateCardButton(0, 'course1'); // First Card -> Course 1 (Pro)
+        updateCardButton(1, 'course2'); // Second Card -> Course 2 (Foundations)
+
+      } else {
+        loginBtn.style.display = 'block';
+        userProfile.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Market Vision Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+                url('auth_background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--color-white);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+            background-color: #0c0c0c;
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(213, 0, 0, 0.1);
+            border: 1px solid rgba(213, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #D50000, #FF1744);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo {
+            width: 100px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(213, 0, 0, 0.3));
+        }
+
+        .auth-title {
+            font-size: 1.75rem;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: var(--radius-md);
+            color: var(--color-white);
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #D50000;
+            background-color: #222;
+            box-shadow: 0 0 10px rgba(213, 0, 0, 0.2);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #D50000 0%, #8D0000 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(213, 0, 0, 0.3);
+        }
+
+        .btn-auth:hover {
+            background: linear-gradient(135deg, #FF1744 0%, #D50000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(213, 0, 0, 0.5);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .auth-link {
+            color: #D50000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .auth-link:hover {
+            color: #FF1744;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <img src="logo.png" alt="Logo" class="auth-logo">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Login to access your courses</p>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail" class="form-label">Email Address</label>
+                <input type="email" id="loginEmail" class="form-input" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-auth">Login to Account</button>
+        </form>
+        <div class="auth-footer">
+            Don't have an account? <a href="signup.html" class="auth-link">Sign Up</a>
+        </div>
+    </div>
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+            fetch("http://localhost/market-vision-backend/login.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email, password }),
+            })
+                .then((res) => res.json())
+                .then((data) => {
+                    console.log(data); // As requested
+
+                    if (data.success) {
+                        alert("Logged in successfully!"); // "تم تسجيل الدخول بنجاح"
+
+                        // User Requested Logic
+                        localStorage.setItem("user_id", data.user_id);
+                        localStorage.setItem("user_name", data.full_name);
+                        localStorage.setItem("role", data.role);
+
+                        // Implicit Fix: Also store session object so Header Profile works automatically
+                        localStorage.setItem("market_vision_session", JSON.stringify({
+                            id: data.user_id,
+                            fullName: data.full_name,
+                            email: data.email,
+                            role: data.role,
+                            isAdmin: (data.role === 'admin')
+                        }));
+
+                        // Redirect
+                        if (data.role === 'admin') {
+                            window.location.href = "admin.html";
+                        } else {
+                            window.location.href = "index.html"; // Or dashboard.html as requested
+                        }
+
+                    } else {
+                        alert(data.error || data.message || "Login Failed");
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                    alert("Error: " + err.message + "\n(Check Console for details)");
+                });
+        });
+    </script>
+</body>
+
+</html>

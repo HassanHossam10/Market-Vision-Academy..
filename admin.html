@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Market Vision Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background-color: var(--color-light-gray);
+            color: var(--color-white);
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(213, 0, 0, 0.2);
+            padding-bottom: 1.5rem;
+        }
+
+        .admin-title {
+            color: var(--color-gold);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #0c0c0c;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(213, 0, 0, 0.1);
+        }
+
+        .users-table th,
+        .users-table td {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .users-table th {
+            background-color: #1a1a1a;
+            color: var(--color-gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .users-table tr:hover {
+            background-color: rgba(213, 0, 0, 0.03);
+        }
+
+        .btn-action {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .btn-activate {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+        }
+
+        .btn-activate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #C62828 0%, #B71C1C 100%);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(198, 40, 40, 0.3);
+        }
+
+        .status-pending {
+            color: #FFB300;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-pending::before {
+            content: '●';
+            font-size: 1.2rem;
+        }
+
+        .status-active {
+            color: #66BB6A;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-active::before {
+            content: '●';
+            font-size: 1.2rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: #0c0c0c;
+            border-radius: var(--radius-lg);
+            color: var(--color-text-gray);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--color-gold);
+            border-radius: 2px;
+        }
+
+        /* Admin Responsive Fixes */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .user-list-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 2rem;
+            }
+
+            .users-table {
+                min-width: 800px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Market Vision Academy Logo" class="logo-icon">
+                <div class="logo-text">
+                    <span class="logo-main">MARKET VISION</span>
+                    <span class="logo-sub">ACADEMY</span>
+                </div>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">Admin Panel</a></li>
+                <li><a href="#" onclick="Auth.logout()" class="btn-login">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="admin-title">User Management</h1>
+            <div id="adminName">Welcome, Admin</div>
+        </div>
+        <h2>Pending Approvals</h2>
+        <div class="user-list-container">
+            <table class="users-table" id="pendingTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Date Registered</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingList">
+                </tbody>
+            </table>
+            <div id="noPendingMsg" class="empty-state" style="display:none;">No pending users found.</div>
+        </div>
+        <h2 style="margin-top: 3rem;">All Users</h2>
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Courses Access</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="allUsersList">
+            </tbody>
+        </table>
+    </div>
+    <script src="auth.js"></script>
+    <script>
+        const user = Auth.checkAuth();
+        if (!user || user.email !== 'admin@admin.com') {
+            window.location.href = 'login.html';
+        }
+        document.getElementById('adminName').textContent = `Logged in as: ${user.fullName}`;
+        async function renderPending() {
+            const pendingUsers = await Auth.getPendingUsers();
+            const tbody = document.getElementById('pendingList');
+            const emptyMsg = document.getElementById('noPendingMsg');
+            tbody.innerHTML = '';
+            if (!pendingUsers || pendingUsers.length === 0) {
+                emptyMsg.style.display = 'block';
+                document.getElementById('pendingTable').style.display = 'none';
+            } else {
+                emptyMsg.style.display = 'none';
+                document.getElementById('pendingTable').style.display = 'table';
+                pendingUsers.forEach(u => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                    <td>${u.full_name}</td>
+                    <td>${u.email}</td>
+                    <td>${new Date(u.created_at).toLocaleDateString()}</td>
+                    <td class="status-pending">Pending Activation</td>
+                    <td>
+                        <button class="btn-action btn-activate" onclick="activateUser('${u.email}')">Activate</button>
+                    </td>
+                `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+        async function renderAll() {
+            const users = await Auth.getAllUsers();
+            const tbody = document.getElementById('allUsersList');
+            tbody.innerHTML = '';
+            if (!users) return;
+            users.forEach(u => {
+                if (u.role === 'admin') return;
+
+                const enrolled = u.enrolled_courses ? u.enrolled_courses.split(',') : [];
+                const course1Btn = enrolled.includes('course1')
+                    ? '<span class="status-active">Owned</span>'
+                    : `<button class="btn-action btn-activate" onclick="grantCourse('${u.email}', 'course1')" style="background-color: var(--color-gold); color: #000; font-size: 0.8rem;">Grant Pro</button>`;
+
+                const course2Btn = enrolled.includes('course2')
+                    ? '<span class="status-active">Owned</span>'
+                    : `<button class="btn-action btn-activate" onclick="grantCourse('${u.email}', 'course2')" style="background-color: var(--color-gold); color: #000; font-size: 0.8rem;">Grant Basics</button>`;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                <td>${u.full_name}</td>
+                <td>${u.email}</td>
+                <td class="${u.is_active == 1 ? 'status-active' : 'status-pending'}">
+                    ${u.is_active == 1 ? 'Active' : 'Pending'}
+                </td>
+                <td>
+                    ${course1Btn} | ${course2Btn}
+                </td>
+                <td>
+                   <button class="btn-action btn-delete" onclick="deleteUser('${u.email}')">Delete</button>
+                </td>
+            `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function grantCourse(email, courseId) {
+            if (!confirm(`Grant access to ${courseId} for ${email}?`)) return;
+
+            const response = await fetch('http://localhost/market-vision-backend/admin.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'grant_course', email, course_id: courseId })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                alert('Course Access Granted!');
+                renderAll();
+            } else {
+                alert('Failed to grant course');
+            }
+        }
+
+        async function activateUser(email) {
+            if (await Auth.activateUser(email)) {
+                alert('User activated successfully!');
+                renderPending();
+                renderAll();
+            } else {
+                alert('Failed to activate user');
+            }
+        }
+
+        async function deleteUser(email) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                if (await Auth.deleteUser(email)) {
+                    renderPending();
+                    renderAll();
+                } else {
+                    alert('Failed to delete user');
+                }
+            }
+        }
+        renderPending();
+        renderAll();
+    </script>
+</body>
+
+</html>

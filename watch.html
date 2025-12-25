@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Player - Market Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 350px;
+            background-color: #0c0c0c;
+            border-right: 1px solid rgba(213, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: var(--color-dark-navy);
+        }
+
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-progress {
+            font-size: 0.85rem;
+            color: var(--color-text-gray);
+        }
+
+        .modules-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+
+        .module-header {
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            color: var(--color-white);
+            background-color: rgba(255, 255, 255, 0.02);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-item {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: var(--color-text-gray);
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .lesson-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--color-white);
+        }
+
+        .lesson-item.active {
+            background-color: rgba(213, 0, 0, 0.1);
+            color: var(--color-gold);
+            border-left-color: var(--color-gold);
+        }
+
+        .lesson-icon {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Main Player Area */
+        .main-content {
+            flex: 1;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .video-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #000;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            max-height: 85vh;
+        }
+
+        .top-bar {
+            padding: 1rem 2rem;
+            background-color: var(--color-dark-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            color: var(--color-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            color: var(--color-gold);
+        }
+
+        .sub-course-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #ccc;
+            padding: 6px 8px;
+            /* Reduced padding */
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.65rem;
+            /* Smaller font */
+            font-weight: 600;
+            transition: all 0.2s;
+            flex: 1 0 auto;
+            /* Allow growth but respect content */
+            text-align: center;
+            white-space: nowrap;
+            /* Prevent text wrap inside button */
+        }
+
+        .sub-course-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .sub-course-btn.active {
+            background: linear-gradient(135deg, #D50000 0%, #8D0000 100%);
+            color: white;
+            box-shadow: 0 0 15px rgba(213, 0, 0, 0.4);
+        }
+
+        /* Access Denied Overlay */
+        #accessDenied {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-dark-navy);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Responsive Fixes for Watch Page */
+        @media (max-width: 991px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow-y: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(213, 0, 0, 0.2);
+                display: none;
+                /* Controlled by JS or just stack if simple */
+            }
+
+            .sidebar.mobile-active {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                z-index: 2000;
+            }
+
+            .main-content {
+                width: 100%;
+                min-height: 100vh;
+            }
+
+            .video-container {
+                height: auto;
+                aspect-ratio: 16/9;
+            }
+
+            .top-bar {
+                padding: 1rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            #sidebarToggle {
+                display: block !important;
+            }
+        }
+
+        #sidebarToggle {
+            display: none;
+            background: var(--color-gold);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Security Check Overlay -->
+    <div id="accessDenied">
+        <i class="fas fa-lock" style="font-size: 4rem; color: var(--color-gold); margin-bottom: 2rem;"></i>
+        <h2>Restricted Access</h2>
+        <p style="color: var(--color-text-gray); margin-bottom: 2rem;">You do not have permission to view this course.
+        </p>
+        <a href="index.html" class="btn-primary">Back to Home</a>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="appSidebar" style="display:none;">
+        <div class="sidebar-header">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 5px;">
+                <img src="logo.png" alt="Logo" style="width: 50px; height: 50px; object-fit: contain;">
+                <div class="logo-text" style="gap: 2px;">
+                    <span class="logo-main" style="font-size: 1.1rem; letter-spacing: 1px;">MARKET VISION</span>
+                    <span class="logo-sub" style="font-size: 0.6rem; letter-spacing: 3px;">ACADEMY</span>
+                </div>
+            </div>
+            <h1 class="course-title" id="sidebarTitle"
+                style="font-size: 1rem; margin: 10px 0; color: var(--color-gold);">Loading...</h1>
+            <!-- Sub Course Navigation -->
+            <div id="subCourseNav" style="display:none; margin-top: 10px; gap: 5px; flex-wrap: wrap;">
+                <!-- Buttons injected via JS -->
+            </div>
+            <div class="course-progress">
+                <i class="fas fa-chart-line"></i> Market Vision Academy
+            </div>
+        </div>
+        <div class="modules-list" id="modulesList">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="appMain" style="display:none;">
+        <div class="top-bar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button id="sidebarToggle" onclick="toggleSidebar()"><i class="fas fa-list"></i> Curriculum</button>
+                <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+            <div id="currentLessonTitle" style="color: white; font-weight: 600; font-size: 0.9rem;">Select a lesson
+            </div>
+            <div></div> <!-- Spacer -->
+        </div>
+        <div class="video-container">
+            <video id="videoPlayer" controls controlsList="nodownload">
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="js/course_data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = Auth.checkAuth();
+            if (!user) { window.location.href = 'login.html'; return; }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('course');
+
+            if (!courseId || !coursesData[courseId]) {
+                alert("Invalid Course");
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Check Enrollment (Mock Logic for Speed)
+            let isEnrolled = false;
+            // Admin or explicit ownership
+            if (user.isAdmin || user.role === 'admin') isEnrolled = true;
+            if (user.enrolled_courses && user.enrolled_courses.includes(courseId)) isEnrolled = true;
+            // Temporary: Allow all for demo flow if just registered
+            if (user.id) isEnrolled = true;
+
+            if (isEnrolled) {
+                document.getElementById('accessDenied').style.display = 'none';
+                document.getElementById('appSidebar').style.display = 'flex';
+                document.getElementById('appMain').style.display = 'flex';
+
+                // Initialize Course
+                initCourse(courseId);
+            }
+        });
+
+        function initCourse(id) {
+            const data = coursesData[id];
+            document.getElementById('sidebarTitle').textContent = data.title;
+            const subNav = document.getElementById('subCourseNav');
+
+            if (data.hasSubCourses) {
+                subNav.style.display = 'flex';
+                subNav.innerHTML = '';
+
+                // Create Tabs for SubCourses
+                data.subCourses.forEach((sub, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'sub-course-btn';
+                    btn.textContent = sub.id.toUpperCase(); // BASICS, SMC, etc.
+                    btn.onclick = () => loadSubCourse(id, index);
+                    if (index === 0) btn.classList.add('active');
+                    subNav.appendChild(btn);
+                });
+
+                // Load first subcourse by default
+                loadSubCourse(id, 0);
+            } else {
+                // Regular Course
+                loadModules(data.modules);
+            }
+        }
+
+        function loadSubCourse(courseId, subIndex) {
+            // Update Active Tab
+            const buttons = document.querySelectorAll('.sub-course-btn');
+            buttons.forEach((b, i) => {
+                b.classList.toggle('active', i === subIndex);
+            });
+
+            const subCourse = coursesData[courseId].subCourses[subIndex];
+            loadModules(subCourse.modules);
+        }
+
+        function loadModules(modules) {
+            const container = document.getElementById('modulesList');
+            container.innerHTML = '';
+
+            modules.forEach((module, mIndex) => {
+                const modDiv = document.createElement('div');
+                modDiv.className = 'module-header';
+                modDiv.textContent = module.title;
+                container.appendChild(modDiv);
+
+                module.lessons.forEach((lesson, lIndex) => {
+                    const lDiv = document.createElement('div');
+                    lDiv.className = 'lesson-item';
+                    if (mIndex === 0 && lIndex === 0) lDiv.classList.add('active');
+                    lDiv.innerHTML = `<i class="fas fa-play-circle lesson-icon"></i> ${lesson.title}`;
+                    lDiv.onclick = () => playVideo(lesson, lDiv);
+                    container.appendChild(lDiv);
+                });
+            });
+
+            // Auto-play first video of key section
+            if (modules.length > 0 && modules[0].lessons.length > 0) {
+                playVideo(modules[0].lessons[0], null);
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('appSidebar');
+            sidebar.classList.toggle('mobile-active');
+        }
+
+        function playVideo(lesson, element) {
+            if (element) {
+                document.querySelectorAll('.lesson-item').forEach(e => e.classList.remove('active'));
+                element.classList.add('active');
+
+                // Auto close on mobile
+                if (window.innerWidth <= 991) {
+                    toggleSidebar();
+                }
+            }
+            document.getElementById('currentLessonTitle').textContent = lesson.title;
+            const player = document.getElementById('videoPlayer');
+            player.src = `videos/${lesson.file}`;
+            player.play();
+        }
+    </script>
+</body>
+
+</html>
